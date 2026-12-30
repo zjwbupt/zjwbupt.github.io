@@ -1,0 +1,9 @@
+# Post topics, in display order. A post picks one with `topic: <key>` in its
+# front matter. This is separate from `categories`, which changes post URLs.
+# Each key also needs a page in topics/<key>.md.
+- key: algorithm
+  name: 算法题
+- key: thinking
+  name: 思考
+- key: misc
+  name: 杂项

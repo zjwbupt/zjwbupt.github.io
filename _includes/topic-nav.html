@@ -1,0 +1,7 @@
+<nav class="topic-nav">
+  <a class="{% unless page.topic %}active{% endunless %}" href="{{ site.baseurl }}/">全部 <small>{{ site.posts | size }}</small></a>
+  {% for topic in site.data.topics %}
+    {% assign topic_posts = site.posts | where: "topic", topic.key %}
+    <a class="{% if page.topic == topic.key %}active{% endif %}" href="{{ site.baseurl }}/topics/{{ topic.key }}/">{{ topic.name }} <small>{{ topic_posts | size }}</small></a>
+  {% endfor %}
+</nav>

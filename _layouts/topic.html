@@ -1,0 +1,8 @@
+---
+layout: default
+---
+
+{% include topic-nav.html %}
+
+{% assign posts = site.posts | where: "topic", page.topic %}
+{% include post-list.html posts=posts %}

@@ -17,7 +17,7 @@ author:
   name:           'Jianwei Zhang'
   url:            https://twitter.com/
 
-paginate:         5
+paginate:         20
 #
 ## Custom vars
 #version:          2.1.0

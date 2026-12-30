@@ -1,0 +1,304 @@
+/*
+ * Reader theme
+ *
+ * A quiet layout in the spirit of Safari's Reader, with a fixed sidebar.
+ * Loaded after poole.css and syntax.css; replaces hyde.css.
+ */
+
+:root {
+  --text: #1d1d1f;
+  --muted: #86868b;
+  --excerpt: #76767b;
+  --rule: #e3e3e6;
+  --link: #0066cc;
+  --code-bg: #f7f7f8;
+  --sidebar-bg: #fafafa;
+}
+
+/* Latin glyphs come from Times New Roman; Chinese falls through to Songti. */
+html {
+  font-family: "Times New Roman", Times, "Songti SC", SimSun, STSong,
+               "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  font-size: 18px;
+  line-height: 1.7;
+  scroll-padding-top: 6rem; /* keep anchor targets clear of the phone header */
+}
+@media (min-width: 48em) {
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+}
+@media (min-width: 64em) {
+  html {
+    font-size: 20px;
+  }
+}
+
+body {
+  color: var(--text);
+  background-color: #fff;
+  overflow-wrap: break-word; /* long identifiers must not widen the page */
+}
+
+.container {
+  max-width: 36rem;
+  padding-left: 1.2rem;
+  padding-right: 1.2rem;
+}
+
+/* Type */
+h1, h2, h3, h4, h5, h6,
+strong,
+.page-title,
+.post-title,
+.post-title a {
+  color: var(--text);
+}
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.4rem; margin-top: 2rem; }
+h3 { font-size: 1.2rem; margin-top: 1.75rem; }
+
+a { color: var(--link); }
+
+blockquote {
+  color: #55555a;
+  border-left: 3px solid var(--rule);
+}
+
+/*
+ * Sidebar
+ *
+ * Phones: a compact bar that sticks to the top.
+ * Wider screens: a fixed column on the left with its contents at the bottom.
+ */
+.sidebar {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: .8rem 0;
+  font-size: .85rem;
+  color: var(--muted);
+  background-color: var(--sidebar-bg);
+  border-bottom: 1px solid var(--rule);
+}
+.sidebar p { margin: 0; }
+.sidebar a { color: var(--muted); }
+.sidebar a:hover,
+.sidebar a:focus,
+.sidebar a.active,
+.sidebar-about h1 a { color: var(--text); }
+.sidebar-about h1 { margin: 0; }
+
+@media (max-width: 47.99em) {
+  .sidebar-sticky {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .sidebar-about { display: contents; }
+  .sidebar-about h1 { font-size: 1rem; }
+  .sidebar-nav {
+    display: flex;
+    gap: 1.1rem;
+  }
+  .sidebar-about .lead {
+    order: 1;
+    width: 100%;
+    font-size: .73rem; /* fits on one line on phones */
+    line-height: 1.5;
+  }
+  .sidebar-sticky > p { display: none; }
+}
+
+@media (min-width: 48em) {
+  .sidebar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 15rem;
+    padding: 0;
+    border-right: 1px solid var(--rule);
+    border-bottom: 0;
+  }
+  .sidebar-sticky {
+    position: absolute;
+    right: 0;
+    bottom: 2rem;
+    left: 0;
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+  .sidebar-about h1 {
+    margin-bottom: .6rem;
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+  .sidebar-about .lead {
+    font-size: .9rem;
+    line-height: 1.55;
+  }
+  .sidebar-nav {
+    margin: 1.5rem 0;
+    font-size: 1rem;
+  }
+  .sidebar-nav-item { display: block; }
+}
+
+/* Articles */
+.content {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+}
+@media (min-width: 48em) {
+  .content {
+    padding-top: 4rem;
+    margin-left: 16rem;
+    margin-right: 0;
+  }
+}
+@media (min-width: 64em) {
+  .content {
+    /* centered on wide screens, but never under the sidebar */
+    margin-left: max(18rem, calc(50vw - 18rem));
+  }
+}
+.page-title,
+.post-title {
+  margin-bottom: .4rem;
+  line-height: 1.25;
+}
+.post-date {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  font-size: .85rem;
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+}
+.page-title {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Topics */
+.topic-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.4rem;
+  margin-bottom: 2.25rem;
+}
+.topic-nav a { color: var(--muted); }
+.topic-nav a:hover,
+.topic-nav a:focus { color: var(--text); text-decoration: none; }
+.topic-nav a.active {
+  font-weight: bold;
+  color: var(--text);
+}
+.topic-nav small {
+  font-size: .75em;
+  font-weight: normal;
+  color: var(--muted);
+}
+.post-date a { color: inherit; }
+.post-date a:hover { color: var(--link); }
+
+/* Post list: prominent titles, with a short, quieter preview of each post */
+.posts .post {
+  margin-bottom: 1.4rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.posts .post:last-child {
+  margin-bottom: 0;
+}
+.posts .post-title {
+  margin-bottom: .15rem;
+  font-size: 1.35rem;
+}
+.posts .post-title a:hover,
+.posts .post-title a:focus {
+  color: var(--link);
+  text-decoration: none;
+}
+.posts .post-date {
+  margin-bottom: .35rem;
+  padding-bottom: 0;
+  font-size: .8rem;
+  border-bottom: 0;
+}
+.post-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin-bottom: 0;
+  font-size: .9rem;
+  line-height: 1.6;
+  color: var(--excerpt);
+}
+
+/* Code */
+code {
+  color: inherit;
+  background-color: var(--code-bg);
+}
+pre {
+  padding: 1rem 1.1rem;
+  font-size: .72rem;
+  line-height: 1.6;
+  white-space: pre;
+  word-break: normal;
+  word-wrap: normal;
+  overflow-x: auto;
+  background-color: var(--code-bg);
+  border-radius: 6px;
+}
+pre code {
+  background-color: transparent;
+}
+
+/* Related posts */
+.related {
+  padding-bottom: 0;
+  border-top-color: var(--rule);
+}
+.related h2 {
+  margin-top: 0;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.related-posts h3 {
+  font-size: 1rem;
+  font-weight: normal;
+  line-height: 1.5;
+}
+.related-posts li small {
+  display: block;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.related-posts li a:hover { color: var(--link); }
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  margin: 1.5rem 0 0;
+  font-family: inherit;
+  font-size: .9rem;
+  color: #c7c7cc;
+}
+.pagination-item,
+.pagination-item:first-child,
+.pagination-item:last-child {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: .25rem 0;
+  border: 0;
+}
+a.pagination-item:hover { background-color: transparent; }

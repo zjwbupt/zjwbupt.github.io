@@ -1,3 +1,8 @@
+---
+layout: post
+topic: algorithm
+---
+
 ## Course Schedule
 
 ### Description

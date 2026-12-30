@@ -1,3 +1,8 @@
+---
+layout: post
+topic: algorithm
+---
+
 #ZigZag Conversion
 
 ## Intro

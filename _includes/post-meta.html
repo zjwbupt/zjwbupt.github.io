@@ -1,0 +1,2 @@
+{% assign meta_topic = site.data.topics | where: "key", include.post.topic | first %}
+<span class="post-date">{{ include.post.date | date_to_string }}{% if meta_topic %} · <a href="{{ site.baseurl }}/topics/{{ meta_topic.key }}/">{{ meta_topic.name }}</a>{% endif %}</span>

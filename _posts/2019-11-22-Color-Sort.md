@@ -1,3 +1,8 @@
+---
+layout: post
+topic: algorithm
+---
+
 The idea is simple, you need to put all 0 in the left, and all 2 on right, and leave 1 in the middle;
 
 So we could do this with one 0-pointer, and one 2-pointer, which in general case, can be called: p_min, p_max;

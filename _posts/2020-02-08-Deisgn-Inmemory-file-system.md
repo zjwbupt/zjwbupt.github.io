@@ -1,3 +1,8 @@
+---
+layout: post
+topic: algorithm
+---
+
 **ls**: 
 
 1. initialize *t*, and iterate it to the last point. (by spliting "path" using "/")

@@ -1,0 +1,20 @@
+<div class="posts">
+  {% for post in include.posts %}
+  <div class="post">
+    <h1 class="post-title">
+      <a href="{{ post.url }}">
+        {{ post.title }}
+      </a>
+    </h1>
+
+    {% include post-meta.html post=post %}
+
+    {% comment %}
+      Preview: text of the first few paragraphs, skipping headings and code.
+      reader.css trims it to two lines.
+    {% endcomment %}
+    {% assign parts = post.content | split: '<p>' %}
+    <p class="post-excerpt">{% for part in parts offset:1 limit:3 %}{{ part | split: '</p>' | first | strip_html }} {% endfor %}</p>
+  </div>
+  {% endfor %}
+</div>
