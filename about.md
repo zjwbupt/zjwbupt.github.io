@@ -3,12 +3,12 @@ layout: page
 title: About
 ---
 
+Hey there! I'm Jianwei.
 
-  Hey there! This is Jianwei.  
-  
-  I am currently an graduate student in Northeastern University, major in computer software engineering. If ther is any opportunities for new grad software engineer position, please reach me! 
-  
-  Thanks! 
+I'm a Software Engineer at Apple, focusing on backend and scalable distributed systems.
 
+Previously, I worked at TikTok on the [TikTok Developer Platform](https://developers.tiktok.com).
+
+I graduated from Northeastern University, where I studied Computer Software Engineering.
 
 Thanks for reading!
