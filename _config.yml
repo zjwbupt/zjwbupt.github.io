@@ -11,7 +11,7 @@ title:            Jianwei Zhang
 tagline:          'Jianwei ZHang'
 description:      'Welcome, this is a place for my ideas and thinking in coding.'
 url:              http://hyde.getpoole.com
-baseurl:          /
+baseurl:          ""
 
 author:
   name:           'Jianwei Zhang'
